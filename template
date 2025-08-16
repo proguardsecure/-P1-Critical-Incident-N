@@ -1,0 +1,128 @@
+## Communication Templates
+
+### P1 Critical Incident Notification
+```
+SUBJECT: [CRITICAL] Security Incident P1 - [INCIDENT_ID]
+
+Team,
+
+A critical security incident has been declared:
+- Incident ID: [INCIDENT_ID]
+- Detection Time: [TIMESTAMP]
+- Affected Systems: [SYSTEMS]
+- Initial Assessment: [SUMMARY]
+- Assigned Analyst: [NAME]
+
+Immediate Actions Taken:
+- [ACTION_1]
+- [ACTION_2]
+
+Next update in 30 minutes.
+
+[ANALYST_NAME]
+SecureGuardPro SOC
+```
+```
+
+### documentation/policies/data_classification.md
+```markdown
+# Data Classification and Handling Policy
+
+**Document ID:** SGP-POL-006
+**Version:** 3.0
+**Effective Date:** August 2025
+**Owner:** Amanda Foster
+**Approver:** Jennifer Martinez
+
+## Classification Levels
+
+### TOP SECRET
+- **Definition:** Information that could cause exceptionally grave damage if disclosed
+- **Examples:** Advanced persistent threat intelligence, nation-state attribution data
+- **Access:** Need-to-know basis, Level 5 clearance minimum
+- **Storage:** Encrypted, air-gapped systems only
+- **Retention:** 10 years, then secure destruction
+
+### SECRET
+- **Definition:** Information that could cause serious damage if disclosed
+- **Examples:** Client vulnerability assessments, penetration testing results
+- **Access:** Level 4+ clearance, business justification required
+- **Storage:** Encrypted databases, secured facilities
+- **Retention:** 7 years, then secure destruction
+
+### CONFIDENTIAL
+- **Definition:** Information that could cause damage if disclosed
+- **Examples:** Employee personal information, internal procedures
+- **Access:** Level 3+ clearance, role-based access
+- **Storage:** Encrypted storage, standard security controls
+- **Retention:** 5 years, then secure destruction
+
+### INTERNAL USE
+- **Definition:** Information for internal business use only
+- **Examples:** Organizational charts, training materials
+- **Access:** All employees with business need
+- **Storage:** Standard corporate systems
+- **Retention:** 3 years, then standard deletion
+
+### PUBLIC
+- **Definition:** Information approved for public release
+- **Examples:** Marketing materials, public advisories
+- **Access:** No restrictions
+- **Storage:** Any approved system
+- **Retention:** No specific requirements
+
+## Data Handling Requirements
+
+### Encryption Standards
+- **Data at Rest:** AES-256 minimum
+- **Data in Transit:** TLS 1.3 minimum
+- **Key Management:** Hardware Security Modules (HSM)
+
+### Access Controls
+- **Authentication:** Multi-factor required for Confidential+
+- **Authorization:** Role-based access control (RBAC)
+- **Audit:** All access logged and monitored
+
+### Data Loss Prevention
+- **Email Security:** Content inspection and blocking
+- **Endpoint Protection:** Data loss prevention agents
+- **Network Controls:** Deep packet inspection
+- **Cloud Security:** CASB monitoring and control
+```
+
+---
+
+## Threat Intelligence Reports
+
+### projects/threat_intelligence/apt_campaign_analysis.md
+```markdown
+# APT Campaign Analysis Report
+**Classification:** SECRET
+**Report ID:** TI-2025-0812-001
+**Analyst:** Sarah Thompson
+**Date:** August 12, 2025
+
+## Executive Summary
+Our threat intelligence team has identified a new Advanced Persistent Threat (APT) campaign targeting financial services organizations. The campaign, internally designated as "SilentVault," demonstrates sophisticated techniques and appears to be operated by a nation-state actor.
+
+## Technical Details
+
+### Attack Vector
+- **Initial Access:** Spear-phishing emails with malicious Office documents
+- **Exploitation:** CVE-2024-1234 (Microsoft Office RCE)
+- **Persistence:** WMI-based persistence mechanism
+- **Command & Control:** Domain fronting via legitimate CDN services
+
+### Indicators of Compromise (IOCs)
+
+#### File Hashes (SHA-256)
+```
+a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2
+b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2g3h4
+c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2g3h4i5
+```
+
+#### Network Indicators
+```
+C2 Domains:
+-# SecureGuardPro - Corporate Repository
